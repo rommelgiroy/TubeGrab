@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TubeGrab — YouTube Downloader</title>
+  <meta name="description" content="Download YouTube videos in MP4 and audio in MP3. Runs locally, no signup." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">TubeGrab</a>
+    <div class="topbar-right">
+      <span id="healthBadge" class="health-badge" title="Server status">Checking engine…</span>
+      <a class="topbar-link" href="#downloads">Downloads</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <h1>YouTube downloader</h1>
+      <p class="hero-sub">Paste a video link to download MP4 or MP3. Files are saved to your Downloads folder.</p>
+
+      <form id="urlForm" class="url-form" autocomplete="off">
+        <div class="url-field">
+          <input id="urlInput" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" aria-label="YouTube URL" />
+          <button type="button" id="pasteBtn" class="ghost-btn">Paste</button>
+        </div>
+        <button type="submit" id="fetchBtn" class="primary-btn"><span>Get video</span></button>
+      </form>
+
+      <div class="url-options">
+        <label class="check">
+          <input type="checkbox" id="playlistToggle" />
+          <span>Playlist — show all videos</span>
+        </label>
+        <button type="button" id="sampleBtn" class="link-btn">Try a sample</button>
+      </div>
+
+      <div id="formError" class="form-error" role="alert" hidden></div>
+    </section>
+
+    <section id="loadingCard" class="card loading-card" hidden>
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loadingText">Contacting YouTube and listing every available quality…</p>
+      <button type="button" id="cancelFetchBtn" class="ghost-btn small">Cancel</button>
+    </section>
+
+    <section id="resultCard" class="card result-card" hidden></section>
+    <section id="playlistCard" class="card result-card" hidden></section>
+
+    <section id="downloads" class="downloads-section">
+      <div class="section-head">
+        <h2>Downloads</h2>
+        <button type="button" id="clearBtn" class="ghost-btn small">Clear finished</button>
+      </div>
+      <div id="jobsList" class="jobs-list">
+        <p class="empty-state" id="emptyState">Nothing downloaded yet this session.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>TubeGrab runs locally via yt-dlp + ffmpeg. Not affiliated with YouTube. Download only content you own or that is licensed for offline use.</p>
+  </footer>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

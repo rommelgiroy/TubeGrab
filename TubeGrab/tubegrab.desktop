@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=TubeGrab
+Comment=YouTube downloader — click to start, close the window to stop the server
+Exec=/home/pogi/Documents/TubeGrab/launcher.sh
+Icon=tubegrab
+Terminal=false
+Categories=Utility;
+StartupNotify=true

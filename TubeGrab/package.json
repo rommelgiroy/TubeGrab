@@ -1,0 +1,14 @@
+{
+  "name": "tubegrab",
+  "version": "1.0.0",
+  "description": "Local YouTube downloader web app powered by yt-dlp + ffmpeg (zero npm dependencies).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
